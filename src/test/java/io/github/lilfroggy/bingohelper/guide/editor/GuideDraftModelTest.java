@@ -29,6 +29,12 @@ public final class GuideDraftModelTest {
         externalPlaceFormatsMergeWithoutOverwritingManualEntries();
     }
 
+    private static JsonObject messageStep() {
+        JsonObject step = GuideStepType.MESSAGE.createStep();
+        step.addProperty("criteria", "Complete the task.");
+        return step;
+    }
+
     private static void createsAnEmptyGuideAtStepZero() {
         GuideDraft draft = GuideDraft.create("Draft");
         assert draft.name().equals("Draft");
@@ -39,7 +45,7 @@ public final class GuideDraftModelTest {
 
     private static void editingOperationsPreserveOrderAndUnknownData() {
         GuideDraft draft = GuideDraft.create("Preserve me");
-        JsonObject first = GuideStepType.MESSAGE.createStep();
+        JsonObject first = messageStep();
         first.addProperty("instruction", "First");
         first.addProperty("futureRuntimeField", "do not discard");
         JsonObject second = GuideStepType.CAKE.createStep();
@@ -78,7 +84,7 @@ public final class GuideDraftModelTest {
 
     private static void roundTripsAdvancedGuidePropertiesWithoutFlattening() {
         GuideDraft draft = GuideDraft.create("Advanced");
-        JsonObject step = GuideStepType.MESSAGE.createStep();
+        JsonObject step = messageStep();
         step.addProperty("instruction", "Wait for all requirements");
         step.add("waypoint", com.google.gson.JsonParser.parseString(
             "{\"type\":\"list\",\"beam\":true,\"list\":[{\"text\":\"Mine\",\"position\":[12.5,70,-3],\"radius\":4}],\"index\":0,\"futureField\":\"keep\"}"));
@@ -121,7 +127,7 @@ public final class GuideDraftModelTest {
 
     private static void quickActionsExpandOrderedStepsAsIndependentCopies() {
         JsonObject action = QuickActionStore.create("ench");
-        JsonObject warp = GuideStepType.MESSAGE.createStep();
+        JsonObject warp = messageStep();
         warp.addProperty("instruction", "Warp to ${destination}");
         warp.addProperty("command", "/warp ${destination}");
         JsonObject enchant = GuideStepType.ENCHANT.createStep();
@@ -157,7 +163,7 @@ public final class GuideDraftModelTest {
             .get(0).getAsString().equals("Aspect of the End Sharpness V");
 
         for (int i = 0; i < 4; i++) {
-            JsonObject tail = GuideStepType.MESSAGE.createStep();
+            JsonObject tail = messageStep();
             tail.addProperty("instruction", "Tail " + i);
             guide.addStep(tail, guide.steps().size());
         }
@@ -172,7 +178,7 @@ public final class GuideDraftModelTest {
 
     private static void guideEditsCanBeUndoneAndRedone() {
         GuideDraft draft = GuideDraft.create("History");
-        JsonObject step = GuideStepType.MESSAGE.createStep();
+        JsonObject step = messageStep();
         step.addProperty("instruction", "Original");
         draft.addStep(step, 0);
 
@@ -217,7 +223,7 @@ public final class GuideDraftModelTest {
     private static void multiStepMovesPreserveSelectionOrder() {
         GuideDraft draft = GuideDraft.create("Move group");
         for (int i = 0; i < 5; i++) {
-            JsonObject step = GuideStepType.MESSAGE.createStep();
+            JsonObject step = messageStep();
             step.addProperty("instruction", "Step " + i);
             draft.addStep(step, i);
         }
@@ -237,7 +243,7 @@ public final class GuideDraftModelTest {
     private static void nestedProjectFoldersKeepRuntimeGuideMetadataSeparate() throws Exception {
         GuideDraft draft = GuideDraft.create("Project");
         for (int i = 0; i < 2; i++) {
-            JsonObject step = GuideStepType.MESSAGE.createStep();
+            JsonObject step = messageStep();
             step.addProperty("instruction", "Step " + i);
             draft.addStep(step, i);
         }
@@ -277,7 +283,7 @@ public final class GuideDraftModelTest {
 
     private static void duplicatingFoldersKeepsStaleStepReferencesAligned() {
         GuideDraft draft = GuideDraft.create("Stale folder reference");
-        draft.addStep(GuideStepType.MESSAGE.createStep(), 0);
+        draft.addStep(messageStep(), 0);
         JsonObject project = GuideProjectStore.create(draft);
         GuideProjectStore.createFolder(project, "root", "Source");
         JsonObject source = project.getAsJsonObject("root").getAsJsonArray("children")
@@ -304,7 +310,7 @@ public final class GuideDraftModelTest {
     private static void libraryFolderTemplatesInsertAsIndependentEditableCopies() {
         GuideDraft source = GuideDraft.create("Source");
         for (int i = 0; i < 2; i++) {
-            JsonObject step = GuideStepType.MESSAGE.createStep();
+            JsonObject step = messageStep();
             step.addProperty("instruction", "Saved " + i);
             step.addProperty("futureRuntimeField", "preserve");
             source.addStep(step, i);
@@ -349,7 +355,7 @@ public final class GuideDraftModelTest {
 
     private static void savedPlaceReferencesSurviveProjectReloadAndGuideDuplication() throws Exception {
         GuideDraft draft = GuideDraft.create("Place references");
-        draft.addStep(GuideStepType.MESSAGE.createStep(), 0);
+        draft.addStep(messageStep(), 0);
         JsonObject project = GuideProjectStore.create(draft);
         GuideProjectStore.addPlaceReference(project, draft.stepId(0), "custom-place-id", true, 2, 1);
         GuideProjectStore.addPlaceReference(project, draft.stepId(0), "custom-place-id", true, 2, 1);
@@ -371,7 +377,7 @@ public final class GuideDraftModelTest {
 
     private static void projectNodesMoveRelativeToDropTargets() {
         GuideDraft draft = GuideDraft.create("Drag ordering");
-        for (int i = 0; i < 3; i++) draft.addStep(GuideStepType.MESSAGE.createStep(), i);
+        for (int i = 0; i < 3; i++) draft.addStep(messageStep(), i);
         JsonObject project = GuideProjectStore.create(draft);
         List<String> ids = draft.stepIds();
         GuideProjectStore.moveNodeRelative(project, ids.get(2), ids.get(0), true);
@@ -386,7 +392,7 @@ public final class GuideDraftModelTest {
 
     private static void undoAndRedoRestoreEditorProjectMetadata() {
         GuideDraft draft = GuideDraft.create("Project history");
-        draft.addStep(GuideStepType.MESSAGE.createStep(), 0);
+        draft.addStep(messageStep(), 0);
         JsonObject project = GuideProjectStore.create(draft);
         draft.attachProject(project);
 
@@ -404,7 +410,7 @@ public final class GuideDraftModelTest {
 
     private static void noOpEditCheckpointsCanBeDiscardedSafely() {
         GuideDraft draft = GuideDraft.create("No-op edit");
-        draft.addStep(GuideStepType.MESSAGE.createStep(), 0);
+        draft.addStep(messageStep(), 0);
         draft.attachProject(GuideProjectStore.create(draft));
         draft.checkpoint();
         draft.discardLastCheckpointIfUnchanged();
@@ -420,7 +426,7 @@ public final class GuideDraftModelTest {
 
     private static void deletingWaypointsKeepsSavedPlaceReferencesAligned() {
         GuideDraft draft = GuideDraft.create("Waypoint references");
-        JsonObject step = GuideStepType.MESSAGE.createStep();
+        JsonObject step = messageStep();
         JsonArray points = new JsonArray();
         for (int i = 0; i < 3; i++) {
             JsonObject point = new JsonObject();
@@ -452,7 +458,7 @@ public final class GuideDraftModelTest {
     private static void asyncGroupingUsesRuntimeEffectiveAtSemantics() {
         GuideDraft draft = GuideDraft.create("Together");
         for (int i = 0; i < 4; i++) {
-            JsonObject step = GuideStepType.MESSAGE.createStep();
+            JsonObject step = messageStep();
             step.addProperty("instruction", "Step " + i);
             draft.addStep(step, i);
         }
