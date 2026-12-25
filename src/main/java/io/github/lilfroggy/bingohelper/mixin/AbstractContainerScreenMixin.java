@@ -5,6 +5,7 @@ import io.github.lilfroggy.bingohelper.util.ScreenUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,8 +28,8 @@ public class AbstractContainerScreenMixin {
     }
 
     @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
-    private void onMouseClick(Slot slot, int slotId, int button, ContainerInput clickType, CallbackInfo ci) {
-        Events.CLICK_SLOT.invoke(listener -> listener.onClickSlot(slot, slotId, button, clickType, ci));
+    private void onMouseClick(Slot slot, int slotId, MouseButtonEvent button, ContainerInput clickType, CallbackInfo ci) {
+        Events.CLICK_SLOT.invoke(listener -> listener.onClickSlot(slot, slotId, button.button(), clickType, ci));
     }
 
     /*@Inject(method = "drawSlot", at = @At("HEAD"))
