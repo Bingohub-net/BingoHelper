@@ -130,7 +130,7 @@ tasks.register("dump26Api") {
 			"net.minecraft.client.gui.GuiGraphicsExtractor",
 			"net.minecraft.client.renderer.RenderPipelines",
 			"net.minecraft.client.renderer.pipeline.RenderPipelines",
-			"net.minecraft.util.Util$OS",
+			"net.minecraft.util.Util\$OS",
 			"com.mojang.blaze3d.platform.InputConstants",
 			"com.mojang.blaze3d.pipeline.RenderPipeline",
 			"com.mojang.renderpearl.api.pipeline.BlendFunction",
