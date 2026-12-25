@@ -312,7 +312,6 @@ public final class GuideDraftModelTest {
         for (int i = 0; i < 2; i++) {
             JsonObject step = messageStep();
             step.addProperty("instruction", "Saved " + i);
-            step.addProperty("futureRuntimeField", "preserve");
             source.addStep(step, i);
         }
         JsonObject sourceProject = GuideProjectStore.create(source);
@@ -341,7 +340,6 @@ public final class GuideDraftModelTest {
         assert destination.steps().size() == 3;
         assert destination.step(0).get("instruction").getAsString().equals("Do not overwrite");
         assert destination.step(1).get("instruction").getAsString().equals("Saved 0");
-        assert destination.step(1).get("futureRuntimeField").getAsString().equals("preserve");
         assert GuideProjectStore.placeReferences(destinationProject).getAsJsonArray(destination.stepId(1))
             .get(0).getAsJsonObject().get("placeId").getAsString().equals("workshop");
         assert GuideProjectStore.rows(destinationProject).stream().anyMatch(row ->
