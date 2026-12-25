@@ -118,6 +118,7 @@ tasks.register("guideDraftModelTest", JavaExec) {
 
 tasks.named("test") {
 	dependsOn tasks.named("guideDraftModelTest")
+	failOnNoDiscoveredTests = false
 }
 
 tasks.register("dump26Api") {
