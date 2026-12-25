@@ -285,7 +285,7 @@ final class QuickActionScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         if (Client.MINECRAFT.hasControlDown() &&
-            event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_ENTER) {
+            event.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER) {
             insert();
             return true;
         }

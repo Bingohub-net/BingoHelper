@@ -200,8 +200,7 @@ public final class GuideProjectStore {
         source.parent.add("children", source.children);
         ParentNode target = findParent(root, targetId);
         if (target == null) {
-            source.children.add(Math.min(source.index, source.children.size()), moving);
-            source.parent.add("children", source.children);
+            insertChild(source.parent, Math.min(source.index, source.children.size()), moving);
             throw new IllegalArgumentException("The drop target no longer exists.");
         }
         insertChild(target.parent, target.index + (before ? 0 : 1), moving);
