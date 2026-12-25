@@ -3,6 +3,7 @@ package io.github.lilfroggy.bingohelper.guide.editor;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import io.github.lilfroggy.bingohelper.Client;
+import io.github.lilfroggy.bingohelper.util.PlayerUtils;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -11,6 +12,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.EntityHitResult;
@@ -181,7 +183,15 @@ final class GuidePredicateListScreen extends Screen {
         position.add(entity.getY());
         position.add(entity.getZ());
         entry.add("position", position);
-        status = "Captured supported entity type and position.";
+        if (entity instanceof AbstractClientPlayer player) {
+            String skin = PlayerUtils.getSkin(player);
+            if (!skin.isBlank()) entry.addProperty("skin", skin);
+            else entry.remove("skin");
+        } else {
+            entry.remove("skin");
+        }
+        status = "Captured supported entity type and exact position" +
+            (entry.has("skin") ? " and player skin." : ".");
         rebuild();
     }
 
@@ -269,7 +279,7 @@ final class GuidePredicateListScreen extends Screen {
             case "line" -> compact ? "Line style" : "Entity line style (NONE, NEAREST, ALL)";
             case "type" -> compact ? "Entity type" : "Entity type name";
             case "position" -> compact ? "Position X,Y,Z" : "Exact entity position X,Y,Z";
-            case "skin" -> compact ? "Player skin" : "Player skin ID";
+            case "skin" -> compact ? "Player skin" : "Player skin texture value";
             case "guiName" -> compact ? "Menu title prefix" : "Menu title prefix";
             case "slotIndex" -> compact ? "Container slot" : "Container slot index";
             case "skyblockId" -> "SkyBlock item ID";

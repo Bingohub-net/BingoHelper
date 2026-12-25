@@ -85,14 +85,21 @@ final class GuideStepEditorScreen extends Screen {
         }
 
         int bottomY = height - 31;
+        boolean compact = width < 480;
         addRenderableWidget(Button.builder(Component.literal("Waypoint…"), button -> {
             if (commit()) Client.MINECRAFT.setScreenAndShow(new GuideWaypointScreen(this, step, stepIndex));
-        }).bounds(8, bottomY, 92, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Advanced…"), button -> {
+        }).bounds(8, bottomY, compact ? 64 : 92, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(compact ? "Advanced" : "Advanced…"), button -> {
             if (commit()) Client.MINECRAFT.setScreenAndShow(new GuideAdvancedScreen(this, step));
-        }).bounds(106, bottomY, 96, 20).build());
+        }).bounds(compact ? 76 : 106, bottomY, compact ? 64 : 96, 20).build());
+        if (step.has("type") && (step.get("type").getAsString().equals("enchant") ||
+            step.get("type").getAsString().equals("reforge"))) {
+            addRenderableWidget(Button.builder(Component.literal(compact ? "Items" : "Item requirements…"), button -> {
+                if (commit()) Client.MINECRAFT.setScreenAndShow(new GuideItemRequirementScreen(this, step));
+            }).bounds(compact ? 144 : 206, bottomY, compact ? 64 : 124, 20).build());
+        }
         addRenderableWidget(Button.builder(Component.literal("Done"), button -> finish())
-            .bounds(width - 104, bottomY, 96, 20).build());
+            .bounds(width - (compact ? 80 : 104), bottomY, compact ? 72 : 96, 20).build());
     }
 
     private List<Field> createFields() {
@@ -233,6 +240,7 @@ final class GuideStepEditorScreen extends Screen {
 
     private void finish() {
         if (!commit()) return;
+        if (draft != null) draft.discardLastCheckpointIfUnchanged();
         afterSave.run();
         Client.MINECRAFT.setScreenAndShow(parentScreen);
     }
@@ -245,6 +253,12 @@ final class GuideStepEditorScreen extends Screen {
     void rebuild() {
         clearWidgets();
         init();
+    }
+
+    void waypointRemoved(int index) {
+        if (parent != null && draft != null && stepIndex >= 0) {
+            parent.waypointRemoved(draft.stepId(stepIndex), index);
+        }
     }
 
     private static String friendly(String key, GuideStepType type) {

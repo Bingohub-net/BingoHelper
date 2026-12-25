@@ -222,6 +222,11 @@ final class GuideWaypointScreen extends Screen {
 
     private void remove() {
         if (selected < 0 || selected >= waypoints().size()) return;
+        if (parent instanceof GuideEditorScreen editor && stepIndex >= 0) {
+            editor.waypointRemoved(editor.draft().stepId(stepIndex), selected);
+        } else if (parent instanceof GuideStepEditorScreen editor) {
+            editor.waypointRemoved(selected);
+        }
         waypoints().remove(selected);
         selected = waypoints().isEmpty() ? -1 : Math.min(selected, waypoints().size() - 1);
         waypoint.addProperty("index", Math.min(waypoint.has("index") ? waypoint.get("index").getAsInt() : 0,
@@ -332,8 +337,15 @@ final class GuideWaypointScreen extends Screen {
     private void finish() {
         if (!saveCurrent()) return;
         persist();
+        closeEditor();
+    }
+
+    private void closeEditor() {
+        if (parent instanceof GuideEditorScreen editor) {
+            editor.draft().discardLastCheckpointIfUnchanged();
+            editor.rebuild();
+        }
         Client.MINECRAFT.setScreenAndShow(parent);
-        if (parent instanceof GuideEditorScreen editor) editor.rebuild();
     }
 
     private void persist() {
@@ -349,7 +361,7 @@ final class GuideWaypointScreen extends Screen {
             return;
         }
         persist();
-        Client.MINECRAFT.setScreenAndShow(parent);
+        closeEditor();
     }
 
     private void rebuild() {

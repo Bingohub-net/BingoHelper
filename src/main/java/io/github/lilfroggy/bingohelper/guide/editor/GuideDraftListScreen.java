@@ -84,9 +84,15 @@ final class GuideDraftListScreen extends Screen {
         }
         try {
             GuideDraftStore.delete(selected.getFileName().toString());
+            String deletedFile = selected.getFileName().toString();
             selected = null;
             confirmDelete = false;
             status = "Draft deleted.";
+            try {
+                GuideProjectStore.delete(deletedFile);
+            } catch (IOException exception) {
+                status = "Draft deleted, but its project metadata could not be removed: " + exception.getMessage();
+            }
             refresh();
             clearWidgets();
             init();

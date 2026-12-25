@@ -21,7 +21,7 @@ final class GuideAdvancedScreen extends Screen {
         new Input("entityType", "Async entity: entity type", true),
         new Input("entityLine", "Async entity: line (NONE, NEAREST, ALL)", true),
         new Input("entityPosition", "Async entity: position X,Y,Z (optional)", true),
-        new Input("entitySkin", "Async entity: player skin ID (optional)", true),
+        new Input("entitySkin", "Async entity: player skin texture value (optional)", true),
         new Input("dwarvenEvent", "Async requirement: Dwarven event", true),
         new Input("skyblockLevel", "Async requirement: SkyBlock level", true),
         new Input("waitSeconds", "Async requirement: wait seconds", true)
@@ -243,8 +243,8 @@ final class GuideAdvancedScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
         graphics.centeredText(font, "Advanced properties", width / 2, 22, 0xFFFFFFFF);
-        graphics.centeredText(font, "effectiveIn is relative; effectiveAt is an absolute guide step. They are exclusive.", width / 2,
-            40, 0xFFFFCC55);
+        graphics.centeredText(font, "effectiveIn is relative; effectiveAt is absolute. If both are set, runtime uses effectiveIn.",
+            width / 2, 40, 0xFFFFCC55);
         for (int i = scroll; i < Math.min(INPUTS.size(), scroll + Math.max(1, (height - 180) / 42)); i++) {
             graphics.text(font, INPUTS.get(i).label, Math.max(24, width / 2 - Math.min(380, width - 48) / 2),
                 62 + (i - scroll) * 42, 0xFFE0E0E0);
