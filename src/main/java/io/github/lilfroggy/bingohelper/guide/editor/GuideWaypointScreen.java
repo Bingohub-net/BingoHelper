@@ -279,7 +279,7 @@ final class GuideWaypointScreen extends Screen {
         waypoints().add(entry);
         selected = waypoints().size() - 1;
         status = String.format(Locale.ROOT, "Captured %s at %.2f, %.2f, %.2f (%s).",
-            label, position.x, position.y, position.z, client.level.dimension().location());
+            label, position.x, position.y, position.z, client.level.dimension().identifier());
         persist();
         rebuild();
     }
@@ -394,7 +394,7 @@ final class GuideWaypointScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Waypoints for Step " + (stepIndex + 1), width / 2, 20, 0xFFFFFFFF);
+        graphics.centeredText(font, "Waypoints for Step " + (stepIndex + 1), width / 2, 20, 0xFFFFFFFF);
         int listWidth = listWidth();
         int visible = Math.max(1, (height - 110) / 28);
         for (int i = 0; i < visible && i + listOffset < waypoints().size(); i++) {
@@ -403,28 +403,28 @@ final class GuideWaypointScreen extends Screen {
             graphics.fill(14, y, 14 + listWidth, y + 24, index == selected ? 0xFF496C9D : 0xFF282828);
             JsonObject entry = waypoints().get(index).getAsJsonObject();
             String text = entry.has("text") ? entry.get("text").getAsString() : "Waypoint";
-            graphics.drawString(font, (index + 1) + ". " + text, 19, y + 7, 0xFFFFFFFF);
+            graphics.text(font, (index + 1) + ". " + text, 19, y + 7, 0xFFFFFFFF);
         }
         int inputX = inputX();
         boolean compact = height < 420;
         if (compact && !captureTab) {
-            graphics.drawString(font, "Name", inputX, 51, 0xFFE0E0E0);
-            graphics.drawString(font, "X", inputX, 77, 0xFFE0E0E0);
-            graphics.drawString(font, "Y", inputX, 103, 0xFFE0E0E0);
-            graphics.drawString(font, "Z", inputX, 129, 0xFFE0E0E0);
-            graphics.drawString(font, "Radius", inputX, 155, 0xFFE0E0E0);
+            graphics.text(font, "Name", inputX, 51, 0xFFE0E0E0);
+            graphics.text(font, "X", inputX, 77, 0xFFE0E0E0);
+            graphics.text(font, "Y", inputX, 103, 0xFFE0E0E0);
+            graphics.text(font, "Z", inputX, 129, 0xFFE0E0E0);
+            graphics.text(font, "Radius", inputX, 155, 0xFFE0E0E0);
         } else if (!compact) {
-            graphics.drawString(font, "Name", inputX, 67, 0xFFE0E0E0);
-            graphics.drawString(font, "X", inputX, 116, 0xFFE0E0E0);
-            graphics.drawString(font, "Y", inputX, 165, 0xFFE0E0E0);
-            graphics.drawString(font, "Z", inputX, 214, 0xFFE0E0E0);
-            graphics.drawString(font, "Radius", inputX, 263, 0xFFE0E0E0);
+            graphics.text(font, "Name", inputX, 67, 0xFFE0E0E0);
+            graphics.text(font, "X", inputX, 116, 0xFFE0E0E0);
+            graphics.text(font, "Y", inputX, 165, 0xFFE0E0E0);
+            graphics.text(font, "Z", inputX, 214, 0xFFE0E0E0);
+            graphics.text(font, "Radius", inputX, 263, 0xFFE0E0E0);
         }
-        String dimension = Client.MINECRAFT.level == null ? "No world" : Client.MINECRAFT.level.dimension().location().toString();
-        if (compact && captureTab) graphics.drawString(font, "World: " + dimension, inputX, 54, 0xFFAAAAAA);
-        else if (!compact) graphics.drawString(font, "Capture context: " + dimension, inputX, height - 73, 0xFFAAAAAA);
+        String dimension = Client.MINECRAFT.level == null ? "No world" : Client.MINECRAFT.level.dimension().identifier().toString();
+        if (compact && captureTab) graphics.text(font, "World: " + dimension, inputX, 54, 0xFFAAAAAA);
+        else if (!compact) graphics.text(font, "Capture context: " + dimension, inputX, height - 73, 0xFFAAAAAA);
         int statusY = compact ? height - (captureTab ? 53 : 45) : height - 54;
-        if (!status.isBlank()) graphics.drawCenteredString(font, status, width / 2, statusY, 0xFF88FF88);
+        if (!status.isBlank()) graphics.centeredText(font, status, width / 2, statusY, 0xFF88FF88);
     }
 
 }

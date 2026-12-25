@@ -242,16 +242,16 @@ final class GuideAdvancedScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Advanced properties", width / 2, 22, 0xFFFFFFFF);
-        graphics.drawCenteredString(font, "effectiveIn is relative; effectiveAt is an absolute guide step. They are exclusive.", width / 2,
+        graphics.centeredText(font, "Advanced properties", width / 2, 22, 0xFFFFFFFF);
+        graphics.centeredText(font, "effectiveIn is relative; effectiveAt is an absolute guide step. They are exclusive.", width / 2,
             40, 0xFFFFCC55);
         for (int i = scroll; i < Math.min(INPUTS.size(), scroll + Math.max(1, (height - 180) / 42)); i++) {
-            graphics.drawString(font, INPUTS.get(i).label, Math.max(24, width / 2 - Math.min(380, width - 48) / 2),
+            graphics.text(font, INPUTS.get(i).label, Math.max(24, width / 2 - Math.min(380, width - 48) / 2),
                 62 + (i - scroll) * 42, 0xFFE0E0E0);
         }
-        graphics.drawString(font, "Requirements combine together: entity, Dwarven event, SkyBlock level and wait time.",
+        graphics.text(font, "Requirements combine together: entity, Dwarven event, SkyBlock level and wait time.",
             12, height - 57, 0xFFAAAAAA);
-        if (!status.isBlank()) graphics.drawCenteredString(font, status, width / 2, height - 38, 0xFFFF7777);
+        if (!status.isBlank()) graphics.centeredText(font, status, width / 2, height - 38, 0xFFFF7777);
     }
 
     private static JsonObject object(com.google.gson.JsonElement element) {

@@ -26,7 +26,7 @@ public class JsonValidator {
             Set<ValidationMessage> errors = schema.validate(jsonNode);
             List<String> messages = new ArrayList<>();
             for (ValidationMessage error : errors) {
-                messages.add(error.getPath() + ": " + error.getMessage());
+                messages.add(error.getInstanceLocation().toString() + ": " + error.getMessage());
             }
             return messages;
         } catch (Exception e) {

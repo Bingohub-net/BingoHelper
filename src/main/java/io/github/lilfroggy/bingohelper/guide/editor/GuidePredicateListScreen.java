@@ -237,7 +237,7 @@ final class GuidePredicateListScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, property.equals("outlineEntities") ? "Entity outlines" : "Highlighted slots",
+        graphics.centeredText(font, property.equals("outlineEntities") ? "Entity outlines" : "Highlighted slots",
             width / 2, 20, 0xFFFFFFFF);
         int listWidth = Math.max(130, Math.min(205, width / 4));
         int visible = Math.max(1, (height - 110) / 28);
@@ -245,16 +245,16 @@ final class GuidePredicateListScreen extends Screen {
             int index = i + offset;
             int y = 62 + i * 28;
             graphics.fill(12, y, 12 + listWidth, y + 24, index == selected ? 0xFF496C9D : 0xFF282828);
-            graphics.drawString(font, (index + 1) + ". " + predicateName(array().get(index).getAsJsonObject()),
+            graphics.text(font, (index + 1) + ". " + predicateName(array().get(index).getAsJsonObject()),
                 17, y + 7, 0xFFFFFFFF);
         }
         int x = listWidth + 34;
         for (int i = fieldOffset; i < Math.min(keys.size(), fieldOffset + visibleFields()); i++) {
             if (!keys.get(i).equals("playerInv")) {
-                graphics.drawString(font, label(keys.get(i), width < 430), x, 76 + (i - fieldOffset) * 44, 0xFFE0E0E0);
+                graphics.text(font, label(keys.get(i), width < 430), x, 76 + (i - fieldOffset) * 44, 0xFFE0E0E0);
             }
         }
-        if (!status.isBlank()) graphics.drawCenteredString(font, status, width / 2, height - 52, 0xFF88FF88);
+        if (!status.isBlank()) graphics.centeredText(font, status, width / 2, height - 52, 0xFF88FF88);
     }
 
     private static String predicateName(JsonObject entry) {

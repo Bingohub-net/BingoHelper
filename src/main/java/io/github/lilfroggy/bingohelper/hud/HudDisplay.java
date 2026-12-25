@@ -51,7 +51,7 @@ public class HudDisplay extends Display {
             case InputConstants.KEY_UP -> dy = -INCREMENT;
             case InputConstants.KEY_DOWN -> dy = INCREMENT;
             case InputConstants.KEY_MINUS -> onMouseScroll(-1.0);
-            case InputConstants.KEY_EQUAL -> onMouseScroll(+1.0);
+            case InputConstants.KEY_EQUALS -> onMouseScroll(+1.0);
         }
 
         x = coerceX(x + dx);

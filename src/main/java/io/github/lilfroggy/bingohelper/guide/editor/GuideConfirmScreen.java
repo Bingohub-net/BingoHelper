@@ -32,9 +32,9 @@ final class GuideConfirmScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Apply this draft?", width / 2, height / 2 - 35, 0xFFFFFFFF);
-        graphics.drawCenteredString(font, "This replaces the active guide and resets its progress and navigation.", width / 2,
+        graphics.centeredText(font, "Apply this draft?", width / 2, height / 2 - 35, 0xFFFFFFFF);
+        graphics.centeredText(font, "This replaces the active guide and resets its progress and navigation.", width / 2,
             height / 2 - 16, 0xFFFFCC55);
-        graphics.drawCenteredString(font, "Saving a draft does not affect the active guide.", width / 2, height / 2, 0xFFBBBBBB);
+        graphics.centeredText(font, "Saving a draft does not affect the active guide.", width / 2, height / 2, 0xFFBBBBBB);
     }
 }

@@ -456,14 +456,14 @@ public final class GuideEditorScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
         if (draft == null) {
-            graphics.drawCenteredString(font, "Create and manage local guide drafts", width / 2, 72, 0xFFE0E0E0);
-            graphics.drawCenteredString(font, status, width / 2, height - 30, errorStatus ? 0xFFFF7777 : 0xFF88FF88);
+            graphics.centeredText(font, "Create and manage local guide drafts", width / 2, 72, 0xFFE0E0E0);
+            graphics.centeredText(font, status, width / 2, height - 30, errorStatus ? 0xFFFF7777 : 0xFF88FF88);
             return;
         }
         String version = draft.root().has("version") ? draft.root().get("version").getAsString() : "?";
-        graphics.drawString(font, draft.name() + "  |  v" + version,
+        graphics.text(font, draft.name() + "  |  v" + version,
             12, 12, 0xFFFFFFFF);
-        graphics.drawString(font, fileName == null ? "Unsaved draft" : fileName, 12, 28, 0xFFAAAAAA);
+        graphics.text(font, fileName == null ? "Unsaved draft" : fileName, 12, 28, 0xFFAAAAAA);
 
         int listX = 12;
         int listY = 54;
@@ -479,30 +479,30 @@ public final class GuideEditorScreen extends Screen {
             String type = step.has("type") ? step.get("type").getAsString() : "unknown";
             GuideStepType definition = GuideStepType.fromId(type);
             String typeLabel = definition == null ? type : definition.label;
-            graphics.drawString(font, (stepIndex + 1) + ". " + typeLabel, listX + 5, y + 3, 0xFFFFFFFF);
+            graphics.text(font, (stepIndex + 1) + ". " + typeLabel, listX + 5, y + 3, 0xFFFFFFFF);
             String instruction = step.has("instruction") ? step.get("instruction").getAsString() : "";
-            graphics.drawString(font, shorten(instruction, Math.max(10, listWidth / 6)), listX + 5, y + 17, 0xFFCCCCCC);
+            graphics.text(font, shorten(instruction, Math.max(10, listWidth / 6)), listX + 5, y + 17, 0xFFCCCCCC);
         }
 
         int previewX = listX + listWidth + 18;
         int previewWidth = width - previewX - 16;
-        graphics.drawString(font, "Step preview", previewX, 54, 0xFFFFCC55);
+        graphics.text(font, "Step preview", previewX, 54, 0xFFFFCC55);
         graphics.fill(previewX - 4, 70, previewX + previewWidth, height - (width < 520 ? 106 : 78), 0x80303030);
         if (!hasSelection()) {
-            graphics.drawString(font, "Select a step or add one to begin.", previewX + 8, 82, 0xFFE0E0E0);
+            graphics.text(font, "Select a step or add one to begin.", previewX + 8, 82, 0xFFE0E0E0);
         } else {
             JsonObject step = draft.step(selectedStep);
             String instruction = step.has("instruction") ? step.get("instruction").getAsString() : "";
             int lineY = 84;
             for (String line : instruction.split("\\n", -1)) {
-                graphics.drawString(font, Component.literal(line.replace('&', '§')), previewX + 8, lineY, 0xFFFFFFFF);
+                graphics.text(font, Component.literal(line.replace('&', '§')), previewX + 8, lineY, 0xFFFFFFFF);
                 lineY += 12;
             }
-            graphics.drawString(font, "Type: " + (step.has("type") ? step.get("type").getAsString() : "unknown"),
+            graphics.text(font, "Type: " + (step.has("type") ? step.get("type").getAsString() : "unknown"),
                 previewX + 8, lineY + 10, 0xFFAAAAAA);
-            graphics.drawString(font, "Preview only; this does not activate guide steps.", previewX + 8, lineY + 25, 0xFF888888);
+            graphics.text(font, "Preview only; this does not activate guide steps.", previewX + 8, lineY + 25, 0xFF888888);
         }
-        graphics.drawString(font, status, 12, height - (width < 520 ? 101 : 74), errorStatus ? 0xFFFF7777 : 0xFF88FF88);
+        graphics.text(font, status, 12, height - (width < 520 ? 101 : 74), errorStatus ? 0xFFFF7777 : 0xFF88FF88);
     }
 
     private static String shorten(String text, int limit) {

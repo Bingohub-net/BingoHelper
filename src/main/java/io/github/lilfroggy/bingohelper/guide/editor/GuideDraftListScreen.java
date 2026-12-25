@@ -112,8 +112,8 @@ final class GuideDraftListScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Saved drafts", width / 2, 28, 0xFFFFFFFF);
-        if (drafts.isEmpty()) graphics.drawCenteredString(font, "No local drafts yet.", width / 2, 68, 0xFFBBBBBB);
+        graphics.centeredText(font, "Saved drafts", width / 2, 28, 0xFFFFFFFF);
+        if (drafts.isEmpty()) graphics.centeredText(font, "No local drafts yet.", width / 2, 68, 0xFFBBBBBB);
         for (int i = 0; i < visibleRows() && i + offset < drafts.size(); i++) {
             Path file = drafts.get(i + offset);
             if (file.equals(selected)) {
@@ -121,7 +121,7 @@ final class GuideDraftListScreen extends Screen {
                 graphics.fill(width / 2 - 152, y, width / 2 + 152, y + 24, 0x60496C9D);
             }
         }
-        if (!status.isBlank()) graphics.drawCenteredString(font, status, width / 2, height - 76, 0xFFFF7777);
+        if (!status.isBlank()) graphics.centeredText(font, status, width / 2, height - 76, 0xFFFF7777);
     }
 
     private int visibleRows() {

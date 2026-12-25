@@ -129,6 +129,15 @@ tasks.register("dump26Api") {
 		[
 			"net.minecraft.client.gui.GuiGraphicsExtractor",
 			"net.minecraft.client.renderer.RenderPipelines",
+			"net.minecraft.client.renderer.pipeline.RenderPipelines",
+			"net.minecraft.util.Util$OS",
+			"com.mojang.blaze3d.platform.InputConstants",
+			"com.mojang.blaze3d.pipeline.RenderPipeline",
+			"com.mojang.renderpearl.api.pipeline.BlendFunction",
+			"com.mojang.renderpearl.api.pipeline.ColorTargetState",
+			"com.mojang.renderpearl.api.pipeline.CompareOp",
+			"com.mojang.renderpearl.api.pipeline.DepthStencilState",
+			"com.mojang.renderpearl.api.pipeline.RenderPipeline",
 			"net.minecraft.Util",
 			"net.minecraft.util.Util",
 			"net.minecraft.resources.ResourceKey",
@@ -139,6 +148,9 @@ tasks.register("dump26Api") {
 				println("API " + name)
 				cls.methods.findAll { it.declaringClass.name == name }.sort { it.name + it.parameterTypes*.name }.each {
 					println("  " + it)
+				}
+				cls.fields.findAll { it.declaringClass.name == name }.sort { it.name }.each {
+					println("  FIELD " + it)
 				}
 			} catch (Throwable error) {
 				println("API_MISSING " + name + " " + error)

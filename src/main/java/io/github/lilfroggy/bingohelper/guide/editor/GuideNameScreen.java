@@ -57,9 +57,9 @@ final class GuideNameScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, title, width / 2, height / 2 - 45, 0xFFFFFFFF);
-        graphics.drawCenteredString(font, "Give this draft a name. It will not replace your active guide.", width / 2,
+        graphics.centeredText(font, title, width / 2, height / 2 - 45, 0xFFFFFFFF);
+        graphics.centeredText(font, "Give this draft a name. It will not replace your active guide.", width / 2,
             height / 2 - 26, 0xFFBBBBBB);
-        if (!error.isBlank()) graphics.drawCenteredString(font, error, width / 2, height / 2 + 54, 0xFFFF7777);
+        if (!error.isBlank()) graphics.centeredText(font, error, width / 2, height / 2 + 54, 0xFFFF7777);
     }
 }

@@ -31,8 +31,8 @@ final class GuideLeaveConfirmScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Leave the editor?", width / 2, height / 2 - 30, 0xFFFFFFFF);
-        graphics.drawCenteredString(font, "Unsaved draft edits will be discarded. Your active guide is not affected.",
+        graphics.centeredText(font, "Leave the editor?", width / 2, height / 2 - 30, 0xFFFFFFFF);
+        graphics.centeredText(font, "Unsaved draft edits will be discarded. Your active guide is not affected.",
             width / 2, height / 2 - 10, 0xFFFFCC55);
     }
 }

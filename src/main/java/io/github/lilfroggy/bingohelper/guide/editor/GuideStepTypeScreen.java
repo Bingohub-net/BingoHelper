@@ -83,7 +83,7 @@ final class GuideStepTypeScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Choose what the player needs to do", width / 2, 30, 0xFFFFFFFF);
+        graphics.centeredText(font, "Choose what the player needs to do", width / 2, 30, 0xFFFFFFFF);
         int columns = columns();
         int buttonWidth = Math.min(176, (width - 32) / columns);
         int xStart = (width - (buttonWidth * columns + (columns - 1) * 8)) / 2;
@@ -94,13 +94,13 @@ final class GuideStepTypeScreen extends Screen {
                 int index = row * columns + column;
                 if (index >= GuideStepType.values().length) break;
                 GuideStepType type = GuideStepType.values()[index];
-                graphics.drawCenteredString(font, type.description,
+                graphics.centeredText(font, type.description,
                     xStart + column * (buttonWidth + 8) + buttonWidth / 2,
                     yStart + (row - rowOffset) * 46 + 26, 0xFFBBBBBB);
             }
         }
         if (totalRows() > visibleRows()) {
-            graphics.drawCenteredString(font, "Scroll to browse step types",
+            graphics.centeredText(font, "Scroll to browse step types",
                 width / 2, height - 54, 0xFFBBBBBB);
         }
     }
