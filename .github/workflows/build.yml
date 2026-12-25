@@ -24,6 +24,8 @@ jobs:
           distribution: 'microsoft'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
+      - name: dump 26.3 API
+        run: ./gradlew dump26Api --no-daemon
       - name: build
         run: ./gradlew build
       - name: capture build artifacts

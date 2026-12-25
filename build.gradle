@@ -120,6 +120,33 @@ tasks.named("test") {
 	dependsOn tasks.named("guideDraftModelTest")
 }
 
+tasks.register("dump26Api") {
+	group = "verification"
+	description = "Dumps selected 26.3 class methods for migration work."
+	doLast {
+		def urls = sourceSets.main.compileClasspath.files.collect { it.toURI().toURL() } as URL[]
+		def loader = new URLClassLoader(urls, ClassLoader.systemClassLoader)
+		[
+			"net.minecraft.client.gui.GuiGraphicsExtractor",
+			"net.minecraft.client.renderer.RenderPipelines",
+			"net.minecraft.Util",
+			"net.minecraft.util.Util",
+			"net.minecraft.resources.ResourceKey",
+			"com.networknt.schema.ValidationMessage"
+		].each { name ->
+			try {
+				def cls = loader.loadClass(name)
+				println("API " + name)
+				cls.methods.findAll { it.declaringClass.name == name }.sort { it.name + it.parameterTypes*.name }.each {
+					println("  " + it)
+				}
+			} catch (Throwable error) {
+				println("API_MISSING " + name + " " + error)
+			}
+		}
+	}
+}
+
 java {
 	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
 	// if it is present.
