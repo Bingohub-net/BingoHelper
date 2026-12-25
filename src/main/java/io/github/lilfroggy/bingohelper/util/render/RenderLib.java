@@ -16,7 +16,6 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-
 import org.joml.Matrix4f;
 import org.joml.Vector3fc;
 
@@ -79,7 +78,7 @@ public class RenderLib {
         matrices.translate(x, y, z);
         
         // 5. Face the camera
-        matrices.mulPose(context.levelState().cameraRenderState.orientation);
+        matrices.mulPose(new Matrix4f().rotation(context.levelState().cameraRenderState.orientation));
         
         // 6. Apply distance scale (flipping Y like your old matrix did)
         matrices.scale(consistentScale, -consistentScale, consistentScale);
