@@ -23,10 +23,6 @@ repositories {
 
 	mavenCentral()
 
-	// Modrinth
-
-	maven { url = "https://api.modrinth.com/maven" }
-
 	// DevAuth
 
 	maven { url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1" }
@@ -64,12 +60,11 @@ dependencies {
 	// HypixelModAPI
 
 	implementation("net.hypixel:mod-api:${project.hypixel_mod_api_version}")
-	include("maven.modrinth:hypixel-mod-api:1.0.2+build.1+mc26.1")
 
 	// Vigilance
 
 	shadowImpl("gg.essential:vigilance:${project.vigilance_version}")
-	shadowModImpl("gg.essential:universalcraft-26.2-fabric:${project.universalcraft_version}") {
+	shadowModImpl("gg.essential:universalcraft-26.3-fabric:${project.universalcraft_version}") {
         exclude(group: "net.fabricmc")
 		exclude(group: "org.jetbrains.kotlin")
     }
@@ -110,6 +105,19 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
+}
+
+tasks.register("guideDraftModelTest", JavaExec) {
+	group = "verification"
+	description = "Runs guide draft model assertions without launching Minecraft."
+	dependsOn tasks.named("testClasses")
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = "io.github.lilfroggy.bingohelper.guide.editor.GuideDraftModelTest"
+	enableAssertions = true
+}
+
+tasks.named("test") {
+	dependsOn tasks.named("guideDraftModelTest")
 }
 
 java {

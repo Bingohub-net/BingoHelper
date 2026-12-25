@@ -15,6 +15,7 @@ public class WaypointProperty implements RenderingEvent {
 
     private List<OutlineEntitiesProperty> outlineEntities;
 
+    public boolean beam = true;
     public WaypointEntry[] list;
     public int index;
 
@@ -65,7 +66,7 @@ public class WaypointProperty implements RenderingEvent {
             return;
         }
 
-        entry.render(context, pose, consumer);
+        entry.render(context, pose, consumer, beam);
     }
 
     @Override

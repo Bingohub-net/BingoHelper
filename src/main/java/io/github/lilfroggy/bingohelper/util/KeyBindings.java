@@ -2,12 +2,13 @@ package io.github.lilfroggy.bingohelper.util;
 
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import io.github.lilfroggy.bingohelper.BingoHelper;
 import io.github.lilfroggy.bingohelper.config.Config;
 import io.github.lilfroggy.bingohelper.events.Events;
 import io.github.lilfroggy.bingohelper.guide.ActiveSteps;
+import io.github.lilfroggy.bingohelper.guide.editor.GuideCaptureController;
 
 public class KeyBindings {
     public static final KeyMapping.Category BINGO_HELPER_CATEGORY = KeyMapping.Category.register(BingoHelper.id("main"));
@@ -17,16 +18,23 @@ public class KeyBindings {
     }
     
     public static KeyMapping BINGO_GUIDE_ACTION;
+    public static KeyMapping EDITOR_CAPTURE;
     
     public static void init() {
         BINGO_GUIDE_ACTION = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.bingohelper.bingo_guide_action",
-            GLFW.GLFW_KEY_F,
+            InputConstants.KEY_F,
+            BINGO_HELPER_CATEGORY
+        ));
+        EDITOR_CAPTURE = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key.bingohelper.editor_capture",
+            InputConstants.KEY_V,
             BINGO_HELPER_CATEGORY
         ));
     }
     
     public static void onClientTickEnd(int tick) {
+        if (EDITOR_CAPTURE != null) GuideCaptureController.onTick(EDITOR_CAPTURE);
         if (!Skyblock.inBingo()) return;
         if (!Config.guide) return;
         if (ActiveSteps.isEmpty()) return;

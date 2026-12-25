@@ -63,8 +63,12 @@ public class WaypointEntry {
     }
 
     public void render(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer) {
+        render(context, pose, consumer, true);
+    }
+
+    public void render(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer, boolean beam) {
         renderBox();
-        renderLine(context, pose, consumer);
+        if (beam) renderLine(context, pose, consumer);
         renderText(context);
     }
 
