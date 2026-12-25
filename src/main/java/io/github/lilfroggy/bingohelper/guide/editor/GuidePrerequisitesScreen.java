@@ -138,7 +138,7 @@ final class GuidePrerequisitesScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Nested steps that must complete first", width / 2, 24, 0xFFFFFFFF);
+        graphics.centeredText(font, "Nested steps that must complete first", width / 2, 24, 0xFFFFFFFF);
         int visible = Math.max(1, (height - 110) / 32);
         for (int i = 0; i < visible && i + offset < prerequisites().size(); i++) {
             int index = i + offset;
@@ -150,7 +150,7 @@ final class GuidePrerequisitesScreen extends Screen {
             GuideStepType definition = GuideStepType.fromId(type);
             String label = definition == null ? type : definition.label;
             String instruction = item.has("instruction") ? item.get("instruction").getAsString() : "";
-            graphics.drawString(font, (index + 1) + ". " + label + " — " + instruction.replace('\n', ' '), x + 7, y + 9, 0xFFFFFFFF);
+            graphics.text(font, (index + 1) + ". " + label + " — " + instruction.replace('\n', ' '), x + 7, y + 9, 0xFFFFFFFF);
         }
     }
 }

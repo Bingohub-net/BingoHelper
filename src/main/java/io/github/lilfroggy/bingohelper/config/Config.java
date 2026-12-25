@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.util.Util;
 
 import java.io.File;
+import java.net.URI;
 import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -248,7 +249,7 @@ public class Config extends Vigilant {
     }
 
     public static void openLink(String url) {
-        Util.getPlatform().openUri(url);
+        Util.getPlatform().openUri(URI.create(url));
     }
 
     @SuppressWarnings("unchecked")

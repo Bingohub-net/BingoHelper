@@ -288,15 +288,15 @@ final class GuideStepEditorScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Edit Step " + (stepIndex + 1), width / 2, 26, 0xFFFFFFFF);
-        graphics.drawCenteredString(font, "Use commas for lists; use ID=value pairs separated by semicolons for maps.",
+        graphics.centeredText(font, "Edit Step " + (stepIndex + 1), width / 2, 26, 0xFFFFFFFF);
+        graphics.centeredText(font, "Use commas for lists; use ID=value pairs separated by semicolons for maps.",
             width / 2, 45, 0xFFAAAAAA);
         for (int i = scroll; i < Math.min(fields.size(), scroll + Math.max(1, (height - 150) / 48)); i++) {
             Field field = fields.get(i);
-            graphics.drawString(font, field.label, Math.max(24, width / 2 - Math.min(390, width - 190) / 2),
+            graphics.text(font, field.label, Math.max(24, width / 2 - Math.min(390, width - 190) / 2),
                 76 + (i - scroll) * 48, 0xFFE0E0E0);
         }
-        if (!status.isBlank()) graphics.drawCenteredString(font, status, width / 2, height - 52, 0xFFFF7777);
+        if (!status.isBlank()) graphics.centeredText(font, status, width / 2, height - 52, 0xFFFF7777);
     }
 
     private enum Kind { STRING, INTEGER, NUMBER, BOOLEAN, STRING_LIST, INTEGER_MAP, LIST_MAP }

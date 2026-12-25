@@ -50,22 +50,22 @@ final class GuideGuiCaptureResultScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Captured GUI data", width / 2, height / 2 - 112, 0xFFFFFFFF);
-        graphics.drawCenteredString(font, "Menu title: " + (capture.title().isBlank() ? "(not captured)" : capture.title()),
+        graphics.centeredText(font, "Captured GUI data", width / 2, height / 2 - 112, 0xFFFFFFFF);
+        graphics.centeredText(font, "Menu title: " + (capture.title().isBlank() ? "(not captured)" : capture.title()),
             width / 2, height / 2 - 86, 0xFFE0E0E0);
         if (capture.slotIndex() == null) {
-            graphics.drawCenteredString(font, capture.title().isBlank()
+            graphics.centeredText(font, capture.title().isBlank()
                     ? "No menu was detected. Reopen a container and arm recording again."
                     : "No slot was under the cursor. The title can create a GUI Open step.",
                 width / 2, height / 2 - 64, 0xFFFFCC55);
         } else {
-            graphics.drawCenteredString(font, "Container slot index: " + capture.slotIndex() +
+            graphics.centeredText(font, "Container slot index: " + capture.slotIndex() +
                 (capture.playerInventory() ? " (player inventory)" : " (menu inventory)"), width / 2, height / 2 - 64, 0xFFE0E0E0);
-            graphics.drawCenteredString(font, "SkyBlock ID: " + (capture.skyblockId().isBlank() ? "(not present)" : capture.skyblockId()),
+            graphics.centeredText(font, "SkyBlock ID: " + (capture.skyblockId().isBlank() ? "(not present)" : capture.skyblockId()),
                 width / 2, height / 2 - 44, 0xFFBBBBBB);
-            graphics.drawCenteredString(font, "Item: " + (capture.itemName().isBlank() ? "(empty)" : capture.itemName()),
+            graphics.centeredText(font, "Item: " + (capture.itemName().isBlank() ? "(empty)" : capture.itemName()),
                 width / 2, height / 2 - 24, 0xFFBBBBBB);
-            graphics.drawCenteredString(font, "Matching text conditions: " + (capture.lore().size() + (capture.itemName().isBlank() ? 0 : 1)),
+            graphics.centeredText(font, "Matching text conditions: " + (capture.lore().size() + (capture.itemName().isBlank() ? 0 : 1)),
                 width / 2, height / 2 - 4, 0xFFBBBBBB);
         }
     }
