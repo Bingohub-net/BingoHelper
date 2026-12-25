@@ -8,10 +8,10 @@ import gg.essential.vigilance.data.Property;
 import gg.essential.vigilance.data.PropertyData;
 import gg.essential.vigilance.data.PropertyType;
 import gg.essential.vigilance.data.SortingBehavior;
+import com.mojang.blaze3d.Blaze3D;
 import net.hypixel.modapi.HypixelModAPI;
 import net.hypixel.modapi.packet.impl.serverbound.ServerboundPlayerInfoPacket;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Util;
 
 import java.io.File;
 import java.net.URI;
@@ -249,7 +249,7 @@ public class Config extends Vigilant {
     }
 
     public static void openLink(String url) {
-        Util.getPlatform().openUri(URI.create(url));
+        Blaze3D.openUri(URI.create(url));
     }
 
     @SuppressWarnings("unchecked")
