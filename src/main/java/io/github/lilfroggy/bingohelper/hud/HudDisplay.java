@@ -2,8 +2,7 @@ package io.github.lilfroggy.bingohelper.hud;
 
 import java.util.function.Supplier;
 
-import org.lwjgl.glfw.GLFW;
-
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 
 import io.github.lilfroggy.bingohelper.Client;
@@ -45,14 +44,14 @@ public class HudDisplay extends Display {
         double dx = 0.0;
         double dy = 0.0;
         switch (keyCode) {
-            case GLFW.GLFW_KEY_R -> setDefaultValues();
-            case GLFW.GLFW_KEY_B -> setBackground(!background);
-            case GLFW.GLFW_KEY_LEFT -> dx = -INCREMENT;
-            case GLFW.GLFW_KEY_RIGHT -> dx = INCREMENT;
-            case GLFW.GLFW_KEY_UP -> dy = -INCREMENT;
-            case GLFW.GLFW_KEY_DOWN -> dy = INCREMENT;
-            case GLFW.GLFW_KEY_MINUS -> onMouseScroll(-1.0);
-            case GLFW.GLFW_KEY_EQUAL -> onMouseScroll(+1.0);
+            case InputConstants.KEY_R -> setDefaultValues();
+            case InputConstants.KEY_B -> setBackground(!background);
+            case InputConstants.KEY_LEFT -> dx = -INCREMENT;
+            case InputConstants.KEY_RIGHT -> dx = INCREMENT;
+            case InputConstants.KEY_UP -> dy = -INCREMENT;
+            case InputConstants.KEY_DOWN -> dy = INCREMENT;
+            case InputConstants.KEY_MINUS -> onMouseScroll(-1.0);
+            case InputConstants.KEY_EQUAL -> onMouseScroll(+1.0);
         }
 
         x = coerceX(x + dx);

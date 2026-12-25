@@ -8,6 +8,8 @@ import com.networknt.schema.ValidationMessage;
 import com.networknt.schema.SpecVersion;
 
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 public class JsonValidator {
@@ -15,14 +17,21 @@ public class JsonValidator {
     private static final JsonSchemaFactory FACTORY = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V7);
 
     public static boolean isValidJson(String json, JsonSchema schema) {
+        return validationErrors(json, schema).isEmpty();
+    }
+
+    public static List<String> validationErrors(String json, JsonSchema schema) {
         try {
             JsonNode jsonNode = MAPPER.readTree(json);
             Set<ValidationMessage> errors = schema.validate(jsonNode);
-            if (errors.isEmpty()) return true;
-            else throw new Exception(errors.toString());
+            List<String> messages = new ArrayList<>();
+            for (ValidationMessage error : errors) {
+                messages.add(error.getPath() + ": " + error.getMessage());
+            }
+            return messages;
         } catch (Exception e) {
             Logger.error("Invalid JSON", e);
-            return false;
+            return List.of("Guide content is not valid JSON.");
         }
     }
 

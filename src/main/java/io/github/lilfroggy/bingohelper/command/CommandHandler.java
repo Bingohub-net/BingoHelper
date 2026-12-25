@@ -13,6 +13,7 @@ public class CommandHandler {
 
     public static void init() {
         registerCommand(new BhCommand());
+        registerCommand(new BhEditCommand());
         registerCommand(new BhHudCommand());
         registerCommand(new BhImportCommand());
         registerCommand(new BhExportCommand());

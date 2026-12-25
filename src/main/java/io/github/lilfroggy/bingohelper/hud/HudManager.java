@@ -5,10 +5,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.jspecify.annotations.NonNull;
-import org.lwjgl.glfw.GLFW;
-
 import io.github.lilfroggy.bingohelper.Client;
 import io.github.lilfroggy.bingohelper.util.PersistentData;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -90,7 +89,7 @@ public class HudManager extends Screen {
 
     @Override
     public boolean keyPressed(@NonNull KeyEvent event) {
-        if (event.key() == GLFW.GLFW_KEY_ESCAPE) return super.keyPressed(event);
+        if (event.key() == InputConstants.KEY_ESCAPE) return super.keyPressed(event);
 
         if (selectedHud != null) selectedHud.onKeyPress(event.key());
 

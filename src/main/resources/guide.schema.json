@@ -246,6 +246,9 @@
 						},
 						"skyblockLevel": {
 							"type": "integer"
+						},
+						"waitSeconds": {
+							"type": "integer"
 						}
 					},
 					"additionalProperties": false,
